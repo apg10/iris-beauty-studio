@@ -739,9 +739,13 @@ textarea {
   display: flex;
 }
 
-.app-nav a {
+.app-nav a,
+.app-nav button {
   align-items: center;
+  background: transparent;
+  border: 0;
   color: var(--ink-muted);
+  cursor: pointer;
   display: flex;
   font-size: 0.6875rem;
   font-weight: 400;
@@ -752,11 +756,18 @@ textarea {
   white-space: nowrap;
 }
 
-.app-nav a:hover {
+.app-nav button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.app-nav a:hover,
+.app-nav button:hover:not(:disabled) {
   color: var(--primary);
 }
 
-.app-nav a[aria-current='page'] {
+.app-nav a[aria-current='page'],
+.app-nav button[aria-current='page'] {
   color: var(--primary);
   font-weight: 500;
 }
@@ -784,7 +795,8 @@ textarea {
   justify-content: space-around;
 }
 
-.app-nav-mobile a {
+.app-nav-mobile a,
+.app-nav-mobile button {
   flex-direction: column;
   padding: 4px 12px;
 }
@@ -848,7 +860,8 @@ textarea {
     gap: 4px;
   }
 
-  .app-nav-desktop a {
+  .app-nav-desktop a,
+  .app-nav-desktop button {
     border-radius: 12px;
     color: rgba(255, 255, 255, 0.62);
     font-size: 0.875rem;
@@ -856,12 +869,14 @@ textarea {
     padding: 12px 14px;
   }
 
-  .app-nav-desktop a:hover {
+  .app-nav-desktop a:hover,
+  .app-nav-desktop button:hover:not(:disabled) {
     background-color: rgba(255, 255, 255, 0.07);
     color: #ffffff;
   }
 
-  .app-nav-desktop a[aria-current='page'] {
+  .app-nav-desktop a[aria-current='page'],
+  .app-nav-desktop button[aria-current='page'] {
     background-color: rgba(255, 255, 255, 0.12);
     color: #ffffff;
   }

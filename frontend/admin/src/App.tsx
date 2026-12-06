@@ -53,11 +53,11 @@ function initState(): AppState {
 }
 
 const NAV_ITEMS = [
-  { label: "Home", icon: "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10" },
-  { label: "Calendar", icon: "M4 7h16M7 3v4M17 3v4M4 5h16v15H4z" },
-  { label: "Bookings", icon: "M5 4h14v16H5zM9 9h6M9 13h6" },
-  { label: "Customers", icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0" },
-  { label: "More", icon: "M5 12h.6M12 12h.6M19 12h.6" },
+  { label: "Home", icon: "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10", available: true },
+  { label: "Calendar", icon: "M4 7h16M7 3v4M17 3v4M4 5h16v15H4z", available: false },
+  { label: "Bookings", icon: "M5 4h14v16H5zM9 9h6M9 13h6", available: false },
+  { label: "Customers", icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0", available: false },
+  { label: "More", icon: "M5 12h.6M12 12h.6M19 12h.6", available: false },
 ] as const;
 
 function NavIcon({ path }: { path: string }): JSX.Element {
@@ -80,7 +80,7 @@ function statusClass(status: string): string {
 
 function formatAmount(amount: number, currency: string): string {
   try {
-    return new Intl.NumberFormat(undefined, { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
+    return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount);
   } catch {
     return `${amount} ${currency}`;
   }
@@ -254,7 +254,16 @@ export function AdminTodayShell({
         <ul>
           {NAV_ITEMS.map((item, index) => (
             <li key={item.label}>
-              <a href="#" aria-current={index === 0 ? "page" : undefined}><NavIcon path={item.icon} />{item.label}</a>
+              <button
+                type="button"
+                className="nav-link"
+                aria-current={index === 0 ? "page" : undefined}
+                aria-disabled={!item.available}
+                disabled={!item.available}
+                title={item.available ? undefined : `${item.label} coming soon`}
+              >
+                <NavIcon path={item.icon} />{item.label}
+              </button>
             </li>
           ))}
         </ul>
@@ -263,7 +272,16 @@ export function AdminTodayShell({
         <ul>
           {NAV_ITEMS.map((item, index) => (
             <li key={item.label}>
-              <a href="#" aria-current={index === 0 ? "page" : undefined}><NavIcon path={item.icon} />{item.label}</a>
+              <button
+                type="button"
+                className="nav-link"
+                aria-current={index === 0 ? "page" : undefined}
+                aria-disabled={!item.available}
+                disabled={!item.available}
+                title={item.available ? undefined : `${item.label} coming soon`}
+              >
+                <NavIcon path={item.icon} />{item.label}
+              </button>
             </li>
           ))}
         </ul>
