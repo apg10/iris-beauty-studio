@@ -4,7 +4,8 @@
  * Renders a list of available locations with selection support.
  */
 
-import { Text, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
+import { Text } from '../../ui/Text';
 import type { CatalogLocation } from '../../api/customerCatalog';
 import { isValidIanaTimeZone } from '../../utils/bookingDateTime';
 
@@ -110,7 +111,7 @@ const styles = {
   title: {
     fontSize: 28,
     fontWeight: '700' as const,
-    color: '#1C1A17',
+    color: '#2B1E23',
     lineHeight: 36,
     marginBottom: 20,
   } as TextStyle,
@@ -118,29 +119,29 @@ const styles = {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    borderRadius: 20,
     borderWidth: 1.5,
-    borderColor: '#E8E2D8',
+    borderColor: '#F0DDE0',
     minHeight: 72,
     marginBottom: 16,
     paddingHorizontal: 16,
     paddingVertical: 16,
   } as ViewStyle,
   cardSelected: {
-    borderColor: '#B8734F',
-    backgroundColor: '#E8F0E6',
+    borderColor: '#B04A66',
+    backgroundColor: '#FCE8EC',
   } as ViewStyle,
   iconCircle: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#E8E2D8',
+    backgroundColor: '#F0DDE0',
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
     marginRight: 14,
   } as ViewStyle,
   iconCircleSelected: {
-    backgroundColor: '#B8734F',
+    backgroundColor: '#B04A66',
   } as ViewStyle,
   iconText: {
     fontSize: 20,
@@ -151,26 +152,26 @@ const styles = {
   locationName: {
     fontSize: 17,
     fontWeight: '600' as const,
-    color: '#1C1A17',
+    color: '#2B1E23',
     marginBottom: 4,
   } as TextStyle,
   locationTimezone: {
     fontSize: 14,
-    color: '#57534E',
+    color: '#6E5B62',
   } as TextStyle,
   checkCircle: {
     width: 28,
     height: 28,
     borderRadius: 14,
     borderWidth: 2,
-    borderColor: '#E8E2D8',
+    borderColor: '#F0DDE0',
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
     marginLeft: 12,
   } as ViewStyle,
   checkCircleSelected: {
-    borderColor: '#B8734F',
-    backgroundColor: '#B8734F',
+    borderColor: '#B04A66',
+    backgroundColor: '#B04A66',
   } as ViewStyle,
   checkIcon: {
     color: '#FFFFFF',

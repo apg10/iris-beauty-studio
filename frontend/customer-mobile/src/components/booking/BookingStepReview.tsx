@@ -8,19 +8,20 @@
  * prices or decide booking/payment state.
  */
 
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../../ui/Text';
 import { formatMoney } from '../../utils/currency';
 
 // ─── Iris Beauty Studio Stitch Light Palette (mirrored for standalone use)
 
 const COLORS = {
-  bg: '#FBF9F5',          // warm cream background
+  bg: '#FFF8F6',          // warm cream background
   surface: '#FFFFFF',     // card surface
-  text: '#1C1A17',        // primary text
-  secondaryText: '#57534E', // row labels
-  copper: '#B8734F',      // accent / total line
-  sage: '#6E7E6B',        // supporting accent
-  border: '#E8E2D8',      // card border
+  text: '#2B1E23',        // primary text
+  secondaryText: '#6E5B62', // row labels
+  primary: '#B04A66',      // accent / total line
+  mauve: '#8A6B7D',        // supporting accent
+  border: '#F0DDE0',      // card border
 };
 
 // ─── Props ──────────────────────────────────────────────────────────
@@ -171,7 +172,7 @@ const styles = StyleSheet.create({
   screen: {
     backgroundColor: COLORS.bg,
     paddingHorizontal: 24,
-    paddingTop: 36,
+    paddingTop: 12,
   },
   title: {
     fontSize: 28,
@@ -182,9 +183,10 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: COLORS.surface,
-    borderRadius: 16,
-    borderWidth: 0.5,
+    borderRadius: 24,
+    borderWidth: 1,
     borderColor: COLORS.border,
+    boxShadow: '0 2px 12px rgba(176, 74, 102, 0.08)',
     paddingHorizontal: 20,
     paddingVertical: 16,
   },
@@ -213,16 +215,16 @@ const styles = StyleSheet.create({
   totalLabel: {
     fontSize: 17,
     fontWeight: '700',
-    color: COLORS.copper,
+    color: COLORS.primary,
   },
   totalValue: {
     fontSize: 17,
     fontWeight: '700',
-    color: COLORS.copper,
+    color: COLORS.primary,
   },
   bookButton: {
-    backgroundColor: COLORS.copper,
-    borderRadius: 12,
+    backgroundColor: COLORS.primary,
+    borderRadius: 999,
     marginTop: 18,
     paddingVertical: 14,
     alignItems: 'center',

@@ -6,7 +6,8 @@
  * date generation and "Today" detection.
  */
 
-import { Text, TouchableOpacity, View, TextStyle, ViewStyle } from 'react-native';
+import { TouchableOpacity, View, TextStyle, ViewStyle } from 'react-native';
+import { Text } from '../../ui/Text';
 import {
   calendarDateFromInstant,
   addCalendarDays,
@@ -150,7 +151,7 @@ const styles = {
   title: {
     fontSize: 28,
     fontWeight: '700' as const,
-    color: '#1C1A17',
+    color: '#2B1E23',
     lineHeight: 36,
     marginBottom: 20,
   } as TextStyle,
@@ -162,36 +163,36 @@ const styles = {
   dateCard: {
     width: 56,
     height: 72,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: '#FFFFFF',
     borderWidth: 1.5,
-    borderColor: '#E8E2D8',
+    borderColor: '#F0DDE0',
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
     marginBottom: 8,
   } as ViewStyle,
   dateCardSelected: {
-    borderColor: '#B8734F',
-    backgroundColor: '#B8734F',
+    borderColor: '#B04A66',
+    backgroundColor: '#B04A66',
   } as ViewStyle,
   dateCardToday: {
-    borderColor: '#6E7E6B',
+    borderColor: '#8A6B7D',
   } as ViewStyle,
   dayName: {
     fontSize: 11,
     fontWeight: '500' as const,
-    color: '#57534E',
+    color: '#6E5B62',
     marginBottom: 4,
   } as TextStyle,
   dayNum: {
     fontSize: 20,
     fontWeight: '700' as const,
-    color: '#1C1A17',
+    color: '#2B1E23',
   } as TextStyle,
   monthLabel: {
     fontSize: 9,
     fontWeight: '600' as const,
-    color: '#57534E',
+    color: '#6E5B62',
     textTransform: 'uppercase' as const,
     marginTop: 2,
   } as TextStyle,
@@ -205,18 +206,18 @@ const styles = {
     color: '#FFFFFF',
   } as TextStyle,
   dayNameToday: {
-    color: '#6E7E6B',
+    color: '#8A6B7D',
   } as TextStyle,
   dayNumToday: {
-    color: '#6E7E6B',
+    color: '#8A6B7D',
   } as TextStyle,
   monthLabelToday: {
-    color: '#6E7E6B',
+    color: '#8A6B7D',
   } as TextStyle,
   guardMessage: {
     fontSize: 15,
     fontWeight: '500' as const,
-    color: '#9CA3AF',
+    color: '#B7A5AB',
     textAlign: 'center' as const,
     marginTop: 24,
   } as TextStyle,

@@ -10,30 +10,22 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Linking,
-  SafeAreaView,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Linking, SafeAreaView, ScrollView, StatusBar, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './src/ui/Text';
 
 // ─── Iris Beauty Studio Stitch Light Palette ─────────────────────────
 const COLORS = {
-  bg: '#FBF9F5',          // Stitch light background
+  bg: '#FFF8F6',          // Stitch light background
   surface: '#FFFFFF',     // card surface
-  text: '#1C1A17',        // primary text
-  secondaryText: '#57534E', // secondary text
-  copper: '#B8734F',      // primary action / accent
-  copperHover: '#A26240', // Stitch copper hover
-  sage: '#6E7E6B',        // supporting accent
-  sageLight: '#E8F0E6',   // selected card tint bg
-  border: '#E8E2D8',      // Stitch border token
-  selectedBorder: '#B8734F',
+  text: '#2B1E23',        // primary text
+  secondaryText: '#6E5B62', // secondary text
+  primary: '#B04A66',      // primary action / accent
+  primaryPressed: '#963B55', // Stitch primary hover
+  mauve: '#8A6B7D',        // supporting accent
+  plum: '#4A2638',         // deep emphasis
+  blush: '#FCE8EC',   // selected card tint bg
+  border: '#F0DDE0',      // Stitch border token
+  selectedBorder: '#B04A66',
   errorBg: '#FDECEA',     // error background tint
   errorText: '#C0392B',   // error text
 };
@@ -69,7 +61,7 @@ import {
 import { CustomerAuthPanel } from './src/components/CustomerAuthPanel';
 import { StorefrontHomeScreen } from './src/screens/StorefrontHomeScreen';
 import { ServiceCatalogScreen, ServiceDetailScreen } from './src/screens/ServiceCatalogScreen';
-import { colors, spacing } from './src/ui/tokens';
+import { colors, radii, shadows, spacing } from './src/ui/tokens';
 import {
   formatCustomerCalendarDate,
   formatCustomerTime,
@@ -791,7 +783,7 @@ export default function App() {
       <SafeAreaView style={styles.screen}>
         <StatusBar barStyle="dark-content" backgroundColor={COLORS.bg} />
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.copper} />
+          <ActivityIndicator size="large" color={COLORS.primary} />
           <Text style={styles.loadingText}>Cargando servicios…</Text>
         </View>
       </SafeAreaView>
@@ -840,8 +832,10 @@ export default function App() {
 
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.brandLabel}>Iris Beauty Studio</Text>
-        <Text style={styles.stepLabel}>{stepLabels[flowStep]}</Text>
+        <View style={styles.headerTopRow}>
+          <Text style={styles.brandLabel}>Iris Beauty Studio</Text>
+          <Text style={styles.stepLabel}>{stepLabels[flowStep]}</Text>
+        </View>
 
         {/* Booking progress indicator */}
         <View
@@ -918,22 +912,27 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingHorizontal: 24,
-    paddingTop: 36,
-    paddingBottom: 16,
+    paddingTop: 28,
+    paddingBottom: 8,
+  },
+  headerTopRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   brandLabel: {
     fontSize: 12,
-    fontWeight: '600',
-    letterSpacing: 1.5,
+    fontWeight: '700',
+    letterSpacing: 2,
     textTransform: 'uppercase',
-    color: COLORS.sage,
+    color: COLORS.primary,
     marginBottom: 4,
   },
   stepLabel: {
     fontSize: 13,
     fontWeight: '500',
     color: COLORS.secondaryText,
-    marginBottom: 6,
+    marginBottom: 0,
   },
   progressRow: {
     flexDirection: 'row',
@@ -946,8 +945,8 @@ const styles = StyleSheet.create({
   },
   progressSegmentNarrow: {
     flex: 1,
-    height: 4,
-    borderRadius: 2,
+    height: 5,
+    borderRadius: 3,
   },
   progressSegmentWide: {
     flex: 1,
@@ -955,16 +954,16 @@ const styles = StyleSheet.create({
     borderRadius: 1.5,
   },
   progressSegmentActive: {
-    backgroundColor: COLORS.copper,
+    backgroundColor: COLORS.primary,
   },
   progressSegmentInactive: {
     backgroundColor: COLORS.border,
   },
   pageTitle: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: '700',
     color: COLORS.text,
-    lineHeight: 36,
+    lineHeight: 32,
   },
   tenantName: {
     fontSize: 14,
@@ -981,12 +980,11 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 15,
-    fontWeight: '600',
-    color: COLORS.copper,
+    fontWeight: '700',
+    color: COLORS.primary,
   },
   contentArea: {
     flex: 1,
-    paddingHorizontal: 24,
   },
   reviewContentArea: {
     paddingHorizontal: 0,
@@ -994,26 +992,29 @@ const styles = StyleSheet.create({
   footer: {
     paddingHorizontal: 24,
     paddingTop: 20,
-    paddingBottom: 32,
-    backgroundColor: COLORS.bg,
-    borderTopWidth: 0.5,
-    borderTopColor: COLORS.border,
+    paddingBottom: 20,
+    backgroundColor: COLORS.surface,
+    borderTopLeftRadius: radii.xl,
+    borderTopRightRadius: radii.xl,
+    boxShadow: shadows.nav,
   },
   selectionSummary: {
     fontSize: 14,
-    color: COLORS.text,
-    marginBottom: 24,
+    color: COLORS.secondaryText,
+    marginBottom: 16,
     lineHeight: 20,
   },
   continueButton: {
-    backgroundColor: COLORS.copper,
-    borderRadius: 12,
+    backgroundColor: COLORS.primary,
+    borderRadius: radii.full,
+    boxShadow: shadows.raised,
     minHeight: 56,
     justifyContent: 'center',
     alignItems: 'center',
   },
   continueButtonDisabled: {
     backgroundColor: COLORS.border,
+    boxShadow: 'none',
   },
   continueButtonText: {
     fontSize: 17,
@@ -1058,7 +1059,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   retryButton: {
-    backgroundColor: COLORS.copper,
+    backgroundColor: COLORS.primary,
     borderRadius: 8,
     paddingHorizontal: 24,
     paddingVertical: 12,
@@ -1115,9 +1116,10 @@ const styles = StyleSheet.create({
   locationChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.sageLight,
-    borderRadius: 8,
-    paddingHorizontal: 10,
+    alignSelf: 'flex-start',
+    backgroundColor: COLORS.blush,
+    borderRadius: radii.full,
+    paddingHorizontal: 12,
     paddingVertical: 4,
     marginTop: 8,
   },
@@ -1128,7 +1130,7 @@ const styles = StyleSheet.create({
   locationChipText: {
     fontSize: 13,
     fontWeight: '600',
-    color: COLORS.sage,
+    color: COLORS.plum,
   },
   hiddenProgress: {
     height: 0,
@@ -1142,8 +1144,9 @@ const styles = StyleSheet.create({
   bottomNav: {
     alignItems: 'stretch',
     backgroundColor: colors.surface,
-    borderTopColor: colors.border,
-    borderTopWidth: 1,
+    borderTopLeftRadius: radii.xl,
+    borderTopRightRadius: radii.xl,
+    boxShadow: shadows.nav,
     flexDirection: 'row',
     justifyContent: 'space-around',
     minHeight: 68,
@@ -1162,7 +1165,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   bottomNavIconSelected: {
-    color: colors.darkGreen,
+    color: colors.primary,
   },
   bottomNavLabel: {
     color: colors.secondaryText,
@@ -1171,7 +1174,7 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   bottomNavLabelSelected: {
-    color: colors.darkGreen,
+    color: colors.primary,
   },
   placeholderScreen: {
     backgroundColor: colors.background,
@@ -1179,7 +1182,7 @@ const styles = StyleSheet.create({
     padding: spacing.xxl,
   },
   placeholderEyebrow: {
-    color: colors.olive,
+    color: colors.primary,
     fontSize: 12,
     fontWeight: '700',
     letterSpacing: 1.5,
@@ -1195,8 +1198,9 @@ const styles = StyleSheet.create({
   placeholderCard: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderRadius: 16,
+    borderRadius: radii.xl,
     borderWidth: 1,
+    boxShadow: shadows.card,
     padding: spacing.xl,
   },
   placeholderCardTitle: {
@@ -1212,8 +1216,9 @@ const styles = StyleSheet.create({
   },
   placeholderButton: {
     alignItems: 'center',
-    backgroundColor: colors.darkGreen,
-    borderRadius: 12,
+    backgroundColor: colors.primary,
+    borderRadius: radii.full,
+    boxShadow: shadows.raised,
     justifyContent: 'center',
     marginTop: spacing.xxl,
     minHeight: 52,

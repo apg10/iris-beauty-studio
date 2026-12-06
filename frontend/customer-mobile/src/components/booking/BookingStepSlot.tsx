@@ -4,7 +4,8 @@
  * Renders available time slots from the availability API response.
  */
 
-import { FlatList, Text, TouchableOpacity, View, TextStyle, ViewStyle } from 'react-native';
+import { FlatList, TouchableOpacity, View, TextStyle, ViewStyle } from 'react-native';
+import { Text } from '../../ui/Text';
 import { formatCustomerTime, isValidIanaTimeZone } from '../../utils/bookingDateTime';
 
 // ─── Types ──────────────────────────────────────────────────────────
@@ -163,7 +164,7 @@ const styles = {
   title: {
     fontSize: 28,
     fontWeight: '700' as const,
-    color: '#1C1A17',
+    color: '#2B1E23',
     lineHeight: 36,
     marginBottom: 20,
   } as TextStyle,
@@ -181,17 +182,17 @@ const styles = {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: 1.5,
-    borderColor: '#E8E2D8',
+    borderColor: '#F0DDE0',
     minHeight: 48,
     marginBottom: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
   } as ViewStyle,
   cardSelected: {
-    borderColor: '#B8734F',
-    backgroundColor: '#E8F0E6',
+    borderColor: '#B04A66',
+    backgroundColor: '#FCE8EC',
   } as ViewStyle,
   cardContent: {
     flex: 1,
@@ -199,11 +200,11 @@ const styles = {
   slotTime: {
     fontSize: 15,
     fontWeight: '600' as const,
-    color: '#1C1A17',
+    color: '#2B1E23',
   } as TextStyle,
   slotBarber: {
     fontSize: 12,
-    color: '#57534E',
+    color: '#6E5B62',
     marginTop: 2,
   } as TextStyle,
   checkCircle: {
@@ -211,14 +212,14 @@ const styles = {
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: '#E8E2D8',
+    borderColor: '#F0DDE0',
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
     marginLeft: 8,
   } as ViewStyle,
   checkCircleSelected: {
-    borderColor: '#B8734F',
-    backgroundColor: '#B8734F',
+    borderColor: '#B04A66',
+    backgroundColor: '#B04A66',
   } as ViewStyle,
   checkIcon: {
     color: '#FFFFFF',
@@ -240,13 +241,13 @@ const styles = {
   } as ViewStyle,
   timeZoneGuardText: {
     fontSize: 14,
-    color: '#57534E',
+    color: '#6E5B62',
     textAlign: 'center' as const,
     lineHeight: 20,
   } as TextStyle,
   loadingText: {
     fontSize: 14,
-    color: '#57534E',
+    color: '#6E5B62',
   } as TextStyle,
   emptyState: {
     flex: 1,
@@ -257,12 +258,12 @@ const styles = {
   emptyTitle: {
     fontSize: 17,
     fontWeight: '700' as const,
-    color: '#1C1A17',
+    color: '#2B1E23',
     marginBottom: 8,
   } as TextStyle,
   emptySubtitle: {
     fontSize: 14,
-    color: '#57534E',
+    color: '#6E5B62',
     textAlign: 'center' as const,
     lineHeight: 20,
   } as TextStyle,
@@ -283,7 +284,7 @@ const styles = {
   } as TextStyle,
   errorMessage: {
     fontSize: 14,
-    color: '#1C1A17',
+    color: '#2B1E23',
     textAlign: 'center' as const,
     lineHeight: 20,
     marginBottom: 16,
