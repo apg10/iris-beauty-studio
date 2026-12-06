@@ -52,6 +52,40 @@ function initState(): AppState {
   return { status: "loading", user: null, activeTenantName: null, errorMessage: null };
 }
 
+const NAV_ITEMS = [
+  { label: "Home", icon: "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10" },
+  { label: "Calendar", icon: "M4 7h16M7 3v4M17 3v4M4 5h16v15H4z" },
+  { label: "Bookings", icon: "M5 4h14v16H5zM9 9h6M9 13h6" },
+  { label: "Customers", icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0" },
+  { label: "More", icon: "M5 12h.6M12 12h.6M19 12h.6" },
+] as const;
+
+function NavIcon({ path }: { path: string }): JSX.Element {
+  return (
+    <svg className="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d={path} />
+    </svg>
+  );
+}
+
+function initialsOf(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+}
+
+function statusClass(status: string): string {
+  return "status-" + status.toLowerCase().replace(/_/g, "-");
+}
+
+function formatAmount(amount: number, currency: string): string {
+  try {
+    return new Intl.NumberFormat(undefined, { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
+  } catch {
+    return `${amount} ${currency}`;
+  }
+}
+
 interface AdminTodayShellProps {
   activeTenantName: string | null;
   tenantTimezone: string | null;
@@ -106,6 +140,18 @@ export function AdminTodayShell({
     return bookings.filter((b) => b.status === selectedFilter);
   }, [bookings, selectedFilter]);
 
+  const summary = useMemo(() => {
+    const currencies = new Set(bookings.map((b) => b.payment_summary.currency));
+    const currency = currencies.size === 1 ? [...currencies][0] : null;
+    const due = bookings.reduce((sum, b) => sum + (Number(b.payment_summary.remaining_amount) || 0), 0);
+    return {
+      total: bookings.length,
+      inProgress: bookings.filter((b) => b.status === "CHECKED_IN" || b.status === "IN_SERVICE").length,
+      completed: bookings.filter((b) => b.status === "COMPLETED").length,
+      balance: currency ? formatAmount(due, currency) : null,
+    };
+  }, [bookings]);
+
   let bookingContent: JSX.Element;
   if (bookingStatus === "loading") {
     bookingContent = <section className="empty-state-panel" aria-live="polite">Loading today&apos;s bookings...</section>;
@@ -134,17 +180,20 @@ export function AdminTodayShell({
     bookingContent = (
       <ul className="booking-list" aria-label="Today&apos;s bookings">
         {filteredBookings.map((booking) => (
-          <li className="booking-card" key={booking.id}>
+          <li className={`booking-card ${statusClass(booking.status)}`} key={booking.id}>
             <div className="booking-card-header">
               <strong>{formatBookingTime(booking.start_at)} - {formatBookingTime(booking.end_at)}</strong>
-              <span className="booking-status">{booking.status}</span>
+              <span className={`booking-status ${statusClass(booking.status)}`}>{booking.status}</span>
             </div>
-            <p className="booking-customer">{booking.customer_display_name}</p>
+            <div className="booking-customer-row">
+              <span className="booking-avatar" aria-hidden="true">{initialsOf(booking.customer_display_name)}</span>
+              <p className="booking-customer">{booking.customer_display_name}</p>
+            </div>
             <p className="booking-detail">
               {booking.services.map((service) => service.service_name_snapshot).join(", ")}
             </p>
             <p className="booking-detail">With {booking.staff_display_name}</p>
-            <p className="booking-payment">
+            <p className={`booking-payment payment-${booking.payment_summary.payment_status_summary.toLowerCase()}`}>
               Remaining: {booking.payment_summary.remaining_amount} {booking.payment_summary.currency} ({booking.payment_summary.payment_status_summary})
             </p>
             <button type="button" className="booking-details-button" onClick={() => onViewBooking(booking.id)}>
@@ -185,6 +234,16 @@ export function AdminTodayShell({
           ))}
         </select>
       </div>
+      {bookingStatus === "ready" && summary.total > 0 && (
+        <section className="day-summary" aria-label="Day summary">
+          <div className="summary-stat"><span className="summary-value">{summary.total}</span><span className="summary-label">Appointments</span></div>
+          <div className="summary-stat"><span className="summary-value">{summary.inProgress}</span><span className="summary-label">In progress</span></div>
+          <div className="summary-stat"><span className="summary-value">{summary.completed}</span><span className="summary-label">Finished</span></div>
+          {summary.balance && (
+            <div className="summary-stat"><span className="summary-value">{summary.balance}</span><span className="summary-label">Balance due</span></div>
+          )}
+        </section>
+      )}
       {activeTenantName && (
         <div className="tenant-indicator" aria-label="Active tenant context">
           Tenant: <strong>{activeTenantName}</strong>
@@ -193,23 +252,23 @@ export function AdminTodayShell({
       {bookingContent}
       <nav className="app-nav app-nav-desktop" role="navigation" aria-label="Main navigation">
         <ul>
-          <li><a href="#" aria-current="page"><span aria-hidden="true"></span>Home</a></li>
-          <li><a href="#">Calendar</a></li>
-          <li><a href="#">Bookings</a></li>
-          <li><a href="#">Customers</a></li>
-          <li><a href="#">More</a></li>
+          {NAV_ITEMS.map((item, index) => (
+            <li key={item.label}>
+              <a href="#" aria-current={index === 0 ? "page" : undefined}><NavIcon path={item.icon} />{item.label}</a>
+            </li>
+          ))}
         </ul>
       </nav>
       <nav className="app-nav app-nav-mobile" role="navigation" aria-label="Bottom navigation">
         <ul>
-          <li><a href="#" aria-current="page"><span aria-hidden="true"></span>Home</a></li>
-          <li><a href="#"><span aria-hidden="true"></span>Calendar</a></li>
-          <li><a href="#"><span aria-hidden="true"></span>Bookings</a></li>
-          <li><a href="#"><span aria-hidden="true"></span>Customers</a></li>
-          <li><a href="#"><span aria-hidden="true"></span>More</a></li>
+          {NAV_ITEMS.map((item, index) => (
+            <li key={item.label}>
+              <a href="#" aria-current={index === 0 ? "page" : undefined}><NavIcon path={item.icon} />{item.label}</a>
+            </li>
+          ))}
         </ul>
       </nav>
-      <div className="auth-controls" style={{ marginTop: "24px" }}>
+      <div className="auth-controls">
         <button type="button" onClick={onLogout} disabled={isLoading} className="btn-secondary auth-button">
           {isLoading ? "Signing out..." : "Sign out"}
         </button>
@@ -573,7 +632,7 @@ function App(): JSX.Element {
     return (
       <main className="app-main" role="main">
         <h1 className="page-title">Loading...</h1>
-        <p style={{ color: "#6b7280", fontSize: "0.9375rem" }}>Starting Iris Beauty Studio admin...</p>
+        <p style={{ color: "var(--ink-soft)", fontSize: "0.9375rem" }}>Starting Iris Beauty Studio admin...</p>
       </main>
     );
   }
