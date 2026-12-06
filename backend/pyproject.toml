@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "barberos-backend"
+version = "0.1.0"
+description = "BarberOS modular Django SaaS backend."
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=5.1,<6.0",
+    "djangorestframework>=3.15,<4.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "django-environ>=0.11,<1.0",
+    "django-cors-headers>=4.0,<5.0",
+    "celery>=5.4,<6.0",
+    "redis>=5.0,<6.0",
+    "gunicorn>=22.0,<24.0",
+    "whitenoise>=6.7,<7.0",
+    "stripe>=4.0,<5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "pytest-django>=4.8,<5.0",
+    "coverage>=7.0,<8.0",
+    "ruff>=0.6,<1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["apps", "config"]
+
+[tool.ruff.lint]
+ignore = [
+    # Django/DRF intentionally use mutable class attributes for Meta/options.
+    "RUF012",
+]

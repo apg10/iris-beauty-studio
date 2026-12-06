@@ -1,0 +1,24 @@
+# Logs
+logs
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Directory instrumentation
+instrumentation/testing-output/
+
+# coverage
+coverage
+
+# Dependency directories
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Vite
+.vite/
