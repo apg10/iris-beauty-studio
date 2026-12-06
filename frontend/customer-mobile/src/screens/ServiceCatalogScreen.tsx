@@ -1,4 +1,5 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../ui/Text';
 import type { BookingService } from '../hooks/useBookingFlow';
 import { colors, radii, spacing } from '../ui/tokens';
 import { formatMoney } from '../utils/currency';
@@ -170,7 +171,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   backText: {
-    color: colors.olive,
+    color: colors.mauve,
     fontSize: 15,
     fontWeight: '700',
   },
@@ -199,13 +200,13 @@ const styles = StyleSheet.create({
     marginVertical: spacing.xl,
   },
   categoryChip: {
-    backgroundColor: colors.oliveLight,
+    backgroundColor: colors.blushSoft,
     borderRadius: radii.full,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
   categoryText: {
-    color: colors.darkGreen,
+    color: colors.plum,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -225,7 +226,7 @@ const styles = StyleSheet.create({
   },
   cardAccent: {
     alignSelf: 'stretch',
-    backgroundColor: colors.olive,
+    backgroundColor: colors.mauve,
     borderRadius: 3,
     marginRight: spacing.md,
     width: 5,
@@ -251,7 +252,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
   },
   price: {
-    color: colors.darkGreen,
+    color: colors.plum,
     fontSize: 15,
     fontWeight: '700',
   },
@@ -277,13 +278,13 @@ const styles = StyleSheet.create({
   },
   detailBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: colors.oliveLight,
+    backgroundColor: colors.blushSoft,
     borderRadius: radii.full,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
   detailBadgeText: {
-    color: colors.darkGreen,
+    color: colors.plum,
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 1.2,
@@ -306,7 +307,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   detailPrice: {
-    color: colors.darkGreen,
+    color: colors.plum,
     fontSize: 20,
     fontWeight: '700',
   },
@@ -337,7 +338,7 @@ const styles = StyleSheet.create({
   },
   bookButton: {
     alignItems: 'center',
-    backgroundColor: colors.darkGreen,
+    backgroundColor: colors.plum,
     borderRadius: radii.md,
     justifyContent: 'center',
     marginTop: spacing.xxl,

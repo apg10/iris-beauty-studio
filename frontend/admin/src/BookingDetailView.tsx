@@ -260,7 +260,7 @@ export function BookingDetailView({
               <p className="detail-eyebrow">Booking #{booking.id}</p>
               <h2>{booking.customer_display_name}</h2>
             </div>
-            <span className="booking-status">{booking.status}</span>
+            <span className={`booking-status status-${booking.status.toLowerCase().replace(/_/g, "-")}`}>{booking.status}</span>
           </div>
 
           {booking.status === "CONFIRMED" && (
@@ -291,7 +291,7 @@ export function BookingDetailView({
             <div className="detail-action-row">
               <button
                 type="button"
-                className="btn-primary"
+                className="btn-secondary btn-quiet"
                 data-testid="mark-no-show-button"
                 onClick={handleMarkNoShow}
                 disabled={isMarkingNoShow}

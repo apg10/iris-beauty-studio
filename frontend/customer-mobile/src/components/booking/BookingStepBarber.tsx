@@ -4,7 +4,8 @@
  * Renders a list of eligible nail technicians for the selected service + location.
  */
 
-import { Text, TouchableOpacity, View, TextStyle, ViewStyle } from 'react-native';
+import { TouchableOpacity, View, TextStyle, ViewStyle } from 'react-native';
+import { Text } from '../../ui/Text';
 import { colors } from '../../ui/tokens';
 
 // ─── Types ──────────────────────────────────────────────────────────
@@ -158,7 +159,7 @@ const styles = {
     flexDirection: 'row',
     alignItems: 'center' as const,
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: 20,
     borderWidth: 1.5,
     borderColor: colors.border,
     minHeight: 72,
@@ -167,8 +168,8 @@ const styles = {
     paddingVertical: 16,
   } as ViewStyle,
   cardSelected: {
-    borderColor: colors.copper,
-    backgroundColor: colors.sageLight,
+    borderColor: colors.primary,
+    backgroundColor: colors.blush,
   } as ViewStyle,
   avatar: {
     width: 44,
@@ -180,7 +181,7 @@ const styles = {
     marginRight: 14,
   } as ViewStyle,
   avatarSelected: {
-    backgroundColor: colors.copper,
+    backgroundColor: colors.primary,
   } as ViewStyle,
   avatarText: {
     fontSize: 18,
@@ -211,8 +212,8 @@ const styles = {
     marginLeft: 12,
   } as ViewStyle,
   checkCircleSelected: {
-    borderColor: colors.copper,
-    backgroundColor: colors.copper,
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
   } as ViewStyle,
   checkIcon: {
     color: '#FFFFFF',

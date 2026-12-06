@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { colors, radii, spacing } from '../ui/tokens';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../ui/Text';
+import { colors, radii, shadows, spacing } from '../ui/tokens';
 
 export interface StorefrontHomeScreenProps {
   tenantName: string;
@@ -64,7 +65,7 @@ export function StorefrontHomeScreen({
           </Pressable>
         </View>
 
-        <Text style={styles.sectionTitle}>Categorías informativas</Text>
+        <Text style={styles.sectionTitle}>Categorías</Text>
         <View style={styles.categoryRow}>
           {CATEGORIES.map((category) => (
             <View
@@ -77,7 +78,7 @@ export function StorefrontHomeScreen({
         </View>
 
         <View style={styles.featuredHeader}>
-          <View>
+          <View style={styles.featuredCopy}>
             <Text style={styles.sectionTitle}>Servicios</Text>
             <Text style={styles.sectionSubtitle}>
               Precios y duración según el catálogo actual
@@ -113,7 +114,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xl,
   },
   eyebrow: {
-    color: colors.olive,
+    color: colors.mauve,
     fontSize: 12,
     fontWeight: '700',
     letterSpacing: 1.6,
@@ -121,7 +122,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.text,
-    fontSize: 32,
+    fontSize: 34,
     fontWeight: '700',
     lineHeight: 40,
   },
@@ -133,7 +134,7 @@ const styles = StyleSheet.create({
   },
   locationChip: {
     alignSelf: 'flex-start',
-    backgroundColor: colors.oliveLight,
+    backgroundColor: colors.blushSoft,
     borderRadius: radii.full,
     flexDirection: 'row',
     marginTop: spacing.md,
@@ -141,25 +142,26 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   locationChipLabel: {
-    color: colors.darkGreen,
+    color: colors.plum,
     fontSize: 13,
   },
   locationChipText: {
-    color: colors.darkGreen,
+    color: colors.plum,
     fontSize: 13,
     fontWeight: '700',
   },
   hero: {
-    backgroundColor: colors.darkGreen,
-    borderRadius: radii.lg,
-    padding: spacing.xl,
+    backgroundColor: colors.plum,
+    borderRadius: radii.xl,
+    boxShadow: shadows.raised,
+    padding: spacing.xxl,
     marginBottom: spacing.xxl,
   },
   heroCopy: {
     maxWidth: 290,
   },
   heroEyebrow: {
-    color: colors.cream,
+    color: colors.champagne,
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 1.4,
@@ -167,7 +169,7 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     color: colors.surface,
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: '700',
     lineHeight: 30,
   },
@@ -179,24 +181,24 @@ const styles = StyleSheet.create({
   },
   heroButton: {
     alignSelf: 'flex-start',
-    backgroundColor: colors.cream,
-    borderRadius: radii.md,
+    backgroundColor: colors.surface,
+    borderRadius: radii.full,
     marginTop: spacing.lg,
     minHeight: 44,
     justifyContent: 'center',
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: spacing.xl,
   },
   heroButtonPressed: {
     opacity: 0.8,
   },
   heroButtonText: {
-    color: colors.darkGreen,
+    color: colors.plum,
     fontSize: 15,
     fontWeight: '700',
   },
   sectionTitle: {
     color: colors.text,
-    fontSize: 19,
+    fontSize: 21,
     fontWeight: '700',
     lineHeight: 26,
   },
@@ -208,17 +210,21 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xxl,
   },
   categoryChip: {
-    backgroundColor: colors.oliveLight,
-    borderColor: colors.oliveBorder,
+    backgroundColor: colors.blushSoft,
+    borderColor: colors.blushBorder,
     borderRadius: radii.full,
     borderWidth: 1,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
   },
   categoryText: {
-    color: colors.darkGreen,
+    color: colors.plum,
     fontSize: 14,
     fontWeight: '600',
+  },
+  featuredCopy: {
+    flex: 1,
+    paddingRight: spacing.md,
   },
   featuredHeader: {
     alignItems: 'flex-end',
@@ -233,7 +239,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   linkText: {
-    color: colors.olive,
+    color: colors.mauve,
     fontSize: 14,
     fontWeight: '700',
     marginBottom: 2,

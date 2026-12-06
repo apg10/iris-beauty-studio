@@ -1,12 +1,6 @@
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../ui/Text';
 import { UseCustomerAuthReturn } from '../hooks/useCustomerAuth';
 
 interface CustomerAuthPanelProps {
@@ -21,7 +15,7 @@ export function CustomerAuthPanel({ auth }: CustomerAuthPanelProps) {
   if (auth.status === 'loading') {
     return (
       <View style={styles.card}>
-        <ActivityIndicator color={COLORS.copper} />
+        <ActivityIndicator color={COLORS.primary} />
         <Text style={styles.muted}>Comprobando tu sesión…</Text>
       </View>
     );
@@ -122,11 +116,11 @@ export function CustomerAuthPanel({ auth }: CustomerAuthPanelProps) {
 
 const COLORS = {
   surface: '#FFFFFF',
-  text: '#1C1A17',
-  secondaryText: '#57534E',
-  copper: '#B8734F',
-  border: '#E8E2D8',
-  sageLight: '#E8F0E6',
+  text: '#2B1E23',
+  secondaryText: '#6E5B62',
+  primary: '#B04A66',
+  border: '#F0DDE0',
+  blush: '#FCE8EC',
 };
 
 const styles = StyleSheet.create({
@@ -162,7 +156,7 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     alignItems: 'center',
-    backgroundColor: COLORS.copper,
+    backgroundColor: COLORS.primary,
     borderRadius: 10,
     paddingHorizontal: 16,
     paddingVertical: 13,
@@ -174,7 +168,7 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     alignItems: 'center',
-    backgroundColor: COLORS.sageLight,
+    backgroundColor: COLORS.blush,
     borderRadius: 10,
     paddingHorizontal: 16,
     paddingVertical: 13,
@@ -192,7 +186,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   linkText: {
-    color: COLORS.copper,
+    color: COLORS.primary,
     fontSize: 14,
     fontWeight: '600',
   },

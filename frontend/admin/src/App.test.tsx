@@ -198,6 +198,70 @@ describe("Admin shell", () => {
     expect(markup.textContent).toContain("25.00 USD");
   });
 
+  it("preserves cents in the day balance summary", () => {
+    const markup = document.createElement("div");
+    const fractionalBooking = {
+      ...booking,
+      payment_summary: {
+        ...booking.payment_summary,
+        remaining_amount: "25.50",
+      },
+    };
+    act(() => {
+      createRoot(markup).render(
+        <AdminTodayShell
+          activeTenantName="Shop A"
+          tenantTimezone="America/New_York"
+          isLoading={false}
+          onLogout={() => undefined}
+          selectedDate="2026-09-09"
+          dateLabel="September 9, 2026"
+          onSelectPrevDay={() => undefined}
+          onSelectNextDay={() => undefined}
+          onSelectToday={() => undefined}
+          bookings={[fractionalBooking]}
+          bookingStatus="ready"
+          bookingError={null}
+          onRetryBookings={() => undefined}
+          onViewBooking={() => undefined}
+        />,
+      );
+    });
+
+    const expectedBalance = new Intl.NumberFormat(undefined, {
+      style: "currency",
+      currency: "USD",
+    }).format(25.5);
+    expect(markup.querySelector(".day-summary")?.textContent).toContain(expectedBalance);
+  });
+
+  it("marks unavailable navigation items disabled instead of using dead hash links", () => {
+    const markup = document.createElement("div");
+    act(() => {
+      createRoot(markup).render(
+        <AdminTodayShell
+          activeTenantName="Shop A"
+          tenantTimezone="America/New_York"
+          isLoading={false}
+          onLogout={() => undefined}
+          selectedDate="2026-09-09"
+          dateLabel="September 9, 2026"
+          onSelectPrevDay={() => undefined}
+          onSelectNextDay={() => undefined}
+          onSelectToday={() => undefined}
+          bookings={[]}
+          bookingStatus="ready"
+          bookingError={null}
+          onRetryBookings={() => undefined}
+          onViewBooking={() => undefined}
+        />,
+      );
+    });
+
+    expect(markup.querySelectorAll('a[href="#"]')).toHaveLength(0);
+    expect(markup.querySelectorAll("button.nav-link:disabled")).toHaveLength(8);
+  });
+
   it("renders loading and retryable error booking states", () => {
     const retry = vi.fn();
     const loading = document.createElement("div");

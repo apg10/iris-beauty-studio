@@ -1,4 +1,5 @@
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../../ui/Text';
 import type { BookingStatusResponse } from '../../api/customerBooking';
 
 export type PaymentScreenState =
@@ -34,7 +35,7 @@ export function BookingPaymentScreen({ state, message, onRetry, reconciliation }
   const content = copy[state];
   return (
     <View style={styles.screen}>
-      {(state === 'redirecting' || state === 'processing') && <ActivityIndicator size="large" color="#B8734F" />}
+      {(state === 'redirecting' || state === 'processing') && <ActivityIndicator size="large" color="#B04A66" />}
       <Text style={styles.title}>{content.title}</Text>
       <Text style={styles.body}>{content.body}</Text>
       {reconciliation && (
@@ -50,9 +51,9 @@ export function BookingPaymentScreen({ state, message, onRetry, reconciliation }
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#FBF9F5', alignItems: 'center', justifyContent: 'center', padding: 28 },
-  title: { color: '#1C1A17', fontSize: 26, fontWeight: '700', marginTop: 18, textAlign: 'center' },
-  body: { color: '#57534E', fontSize: 16, lineHeight: 24, marginTop: 12, textAlign: 'center' },
-  button: { backgroundColor: '#B8734F', borderRadius: 12, marginTop: 24, paddingHorizontal: 28, paddingVertical: 14 },
+  screen: { flex: 1, backgroundColor: '#FFF8F6', alignItems: 'center', justifyContent: 'center', padding: 28 },
+  title: { color: '#2B1E23', fontSize: 26, fontWeight: '700', marginTop: 18, textAlign: 'center' },
+  body: { color: '#6E5B62', fontSize: 16, lineHeight: 24, marginTop: 12, textAlign: 'center' },
+  button: { backgroundColor: '#B04A66', borderRadius: 12, marginTop: 24, paddingHorizontal: 28, paddingVertical: 14 },
   buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
 });

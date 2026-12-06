@@ -4,8 +4,9 @@
  * Renders a list of services from the catalog with selection support.
  */
 
-import { ScrollView, Text, TouchableOpacity, View, TextStyle, ViewStyle } from 'react-native';
-import { colors } from '../../ui/tokens';
+import { ScrollView, TouchableOpacity, View, TextStyle, ViewStyle } from 'react-native';
+import { Text } from '../../ui/Text';
+import { colors, shadows } from '../../ui/tokens';
 import { formatMoney } from '../../utils/currency';
 
 // ─── Types ──────────────────────────────────────────────────────────
@@ -107,8 +108,10 @@ export function BookingStepService({
   compact = false,
 }: BookingStepServiceProps) {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>¿Qué servicio deseas reservar?</Text>
+    <View style={[styles.container, compact && styles.containerCompact]}>
+      <Text style={compact ? styles.titleCompact : styles.title}>
+        ¿Qué servicio deseas reservar?
+      </Text>
 
       {services.length === 0 ? (
         <EmptyCatalog message={emptyMessage} />
@@ -140,6 +143,17 @@ const styles = {
     paddingHorizontal: 24,
     paddingTop: 16,
   } as ViewStyle,
+  containerCompact: {
+    paddingHorizontal: 0,
+    paddingTop: 0,
+  } as ViewStyle,
+  titleCompact: {
+    fontSize: 16,
+    lineHeight: 22,
+    marginBottom: 12,
+    color: colors.secondaryText,
+    fontWeight: '500' as const,
+  } as TextStyle,
   title: {
     fontSize: 28,
     fontWeight: '700' as const,
@@ -154,17 +168,18 @@ const styles = {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: 20,
     borderWidth: 1.5,
     borderColor: colors.border,
+    boxShadow: shadows.card,
     minHeight: 72,
     marginBottom: 16,
     paddingHorizontal: 16,
     paddingVertical: 16,
   } as ViewStyle,
   cardSelected: {
-    borderColor: colors.copper,
-    backgroundColor: colors.sageLight,
+    borderColor: colors.primary,
+    backgroundColor: colors.blush,
   } as ViewStyle,
   accentBar: {
     width: 4,
@@ -176,14 +191,14 @@ const styles = {
     backgroundColor: colors.border,
   } as ViewStyle,
   accentBarSelected: {
-    backgroundColor: colors.copper,
+    backgroundColor: colors.primary,
   } as ViewStyle,
   cardContent: {
     flex: 1,
   } as ViewStyle,
   serviceName: {
     fontSize: 17,
-    fontWeight: '600' as const,
+    fontWeight: '700' as const,
     color: colors.text,
     marginBottom: 4,
   } as TextStyle,
@@ -199,9 +214,10 @@ const styles = {
     marginBottom: 2,
   } as TextStyle,
   servicePrice: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '700' as const,
-    color: colors.copper,
+    color: colors.primary,
+    marginTop: 4,
   } as TextStyle,
   checkCircle: {
     width: 28,
@@ -214,11 +230,11 @@ const styles = {
     marginLeft: 12,
   } as ViewStyle,
   checkCircleSelected: {
-    borderColor: colors.copper,
-    backgroundColor: colors.copper,
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
   } as ViewStyle,
   checkIcon: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontSize: 14,
     fontWeight: '700' as const,
   } as TextStyle,

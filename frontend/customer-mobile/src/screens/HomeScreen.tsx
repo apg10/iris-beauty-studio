@@ -1,4 +1,5 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, spacing, radii } from '../ui/tokens';
 
@@ -29,7 +30,7 @@ export function HomeScreen({ onBookAppointment }: HomeScreenProps) {
           onPress={() => onBookAppointment()}
           style={({ pressed }) => [
             styles.bookButton,
-            { backgroundColor: pressed ? colors.copperPressed : colors.copper },
+            { backgroundColor: pressed ? colors.primaryPressed : colors.primary },
           ]}
         >
           <Text style={styles.bookButtonText}>Reservar una cita</Text>
